@@ -1,6 +1,5 @@
 "use client";
 
-import ProjectCard from "@/components/portfolio/ProjectCard";
 import type { ProjectData } from "@/components/portfolio/ProjectCard";
 
 export const projects: Record<string, { project: ProjectData; exportName: string; fileName: string }> = {

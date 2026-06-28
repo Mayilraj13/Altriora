@@ -19,14 +19,17 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
-    const stored = localStorage.getItem("jaynox-theme") as Theme | null;
-    if (stored) {
-      setThemeState(stored);
-      return;
-    }
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    setThemeState(prefersDark ? "dark" : "light");
+    const timer = setTimeout(() => {
+      setMounted(true);
+      const stored = localStorage.getItem("jaynox-theme") as Theme | null;
+      if (stored) {
+        setThemeState(stored);
+        return;
+      }
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      setThemeState(prefersDark ? "dark" : "light");
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {
