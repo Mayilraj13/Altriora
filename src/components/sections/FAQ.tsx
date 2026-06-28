@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
-import { ChevronDown, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { faqItems } from "@/lib/data";
 
 function FAQItem({

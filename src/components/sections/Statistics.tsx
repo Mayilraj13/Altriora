@@ -46,11 +46,9 @@ function AnimatedCounter({
 
     // If there's a special format like "24/7", just show it
     if (format) {
-      setCount(0);
       return;
     }
 
-    let start = 0;
     const duration = 2000;
     const steps = 60;
     const increment = target / steps;

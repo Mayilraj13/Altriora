@@ -73,7 +73,6 @@ export default function Process() {
                 key={step.step}
                 step={step}
                 icon={Icon}
-                index={index}
                 isEven={isEven}
               />
             );
@@ -87,12 +86,10 @@ export default function Process() {
 function ProcessStep({
   step,
   icon: Icon,
-  index,
   isEven,
 }: {
   step: (typeof processSteps)[0];
   icon: LucideIcon;
-  index: number;
   isEven: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);

@@ -1,21 +1,13 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { motion, useInView, AnimatePresence } from "framer-motion";
-import { Star, ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import { Star, Quote } from "lucide-react";
 import { testimonials } from "@/lib/data";
 
 export default function Testimonials() {
-  const [activeIndex, setActiveIndex] = useState(0);
   const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
-
-  const next = () =>
-    setActiveIndex((prev) => (prev + 1) % testimonials.length);
-  const prev = () =>
-    setActiveIndex(
-      (prev) => (prev - 1 + testimonials.length) % testimonials.length
-    );
 
   return (
     <section
