@@ -10,9 +10,8 @@ import Process from "@/components/sections/Process";
 import Portfolio from "@/components/sections/Portfolio";
 import TechStack from "@/components/sections/TechStack";
 import Testimonials from "@/components/sections/Testimonials";
-import Pricing from "@/components/sections/Pricing";
-import FAQ from "@/components/sections/FAQ";
 import Blog from "@/components/sections/Blog";
+import FAQ from "@/components/sections/FAQ";
 import CTA from "@/components/sections/CTA";
 import Contact from "@/components/sections/Contact";
 
@@ -48,9 +47,8 @@ export default function Home() {
       <Portfolio />
       <TechStack />
       <Testimonials />
-      <Pricing />
-      <FAQ />
       <Blog />
+      <FAQ />
       <CTA />
       <Contact />
     </>

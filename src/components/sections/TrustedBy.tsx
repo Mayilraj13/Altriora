@@ -29,7 +29,7 @@ export default function TrustedBy() {
   const items = [...industries, ...industries];
 
   return (
-    <section className="bg-gray-50 py-16 md:py-24">
+    <section id="trusted" className="py-12 md:py-16 overflow-hidden bg-gray-50/50">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

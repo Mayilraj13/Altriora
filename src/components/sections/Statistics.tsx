@@ -116,7 +116,7 @@ function StatCard({ stat, index }: { stat: Stat; index: number }) {
 
 export default function Statistics() {
   return (
-    <section className="relative py-16 md:py-24">
+    <section id="stats" className="relative py-16 md:py-24">
       {/* Background gradient */}
       <div className="absolute inset-0 bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900" />
 

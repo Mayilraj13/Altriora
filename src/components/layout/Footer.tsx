@@ -13,14 +13,13 @@ import { siteConfig, services } from "@/lib/data";
 const footerServices = services.slice(0, 4).map((s) => s.title);
 
 const quickLinks = [
-  "Home",
-  "About Us",
-  "Services",
-  "Portfolio",
-  "Pricing",
-  "Blog",
-  "Careers",
-  "Contact",
+  { label: "Home", href: "#home" },
+  { label: "Services", href: "#services" },
+  { label: "Portfolio", href: "#portfolio" },
+  { label: "Why Us", href: "#about" },
+  { label: "Our Process", href: "#process" },
+  { label: "Blog", href: "#blog" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export default function Footer() {
@@ -99,13 +98,13 @@ export default function Footer() {
             <h4 className="text-white font-semibold mb-6">Quick Links</h4>
             <ul className="space-y-3">
               {quickLinks.map((link) => (
-                <li key={link}>
+                <li key={link.label}>
                   <a
-                    href="#"
+                    href={link.href}
                     className="text-gray-400 hover:text-primary transition-colors text-sm flex items-center gap-2 group"
                   >
                     <span className="w-1 h-1 rounded-full bg-gray-500 group-hover:bg-primary transition-colors" />
-                    {link}
+                    {link.label}
                   </a>
                 </li>
               ))}

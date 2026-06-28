@@ -28,11 +28,7 @@ export default function Blog() {
   const rest = blogPosts.slice(1, 4);
 
   return (
-    <section
-      id="blog"
-      ref={ref}
-      className="bg-white py-16 md:py-24"
-    >
+    <section id="blog" ref={ref} className="bg-white py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div

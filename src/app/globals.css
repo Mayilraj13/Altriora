@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @plugin "tailwindcss-animate";
@@ -7,8 +8,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-poppins), system-ui, sans-serif;
-  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-sans: "Poppins", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
   --color-primary: #2563EB;
   --color-primary-dark: #1D4ED8;
   --color-secondary: #0F172A;
@@ -17,34 +18,44 @@
   --color-success: #22C55E;
   --color-warning: #F59E0B;
   --color-muted: #64748B;
-  --color-border: #E2E8F0;
-  --color-card: #FFFFFF;
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-card-fg: var(--card-fg);
+  --color-muted-fg: var(--muted-fg);
+  --color-section-alt: var(--section-alt);
   --radius: 0.75rem;
   --radius-lg: 1rem;
   --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
   --animate-float: float 6s ease-in-out infinite;
   --animate-float-delayed: float 6s ease-in-out 3s infinite;
   --animate-pulse-slow: pulse-slow 4s ease-in-out infinite;
   --animate-shimmer: shimmer 2s linear infinite;
+  --animate-glow: glow 3s ease-in-out infinite;
 }
 
 :root {
   --background: #F8FAFC;
   --foreground: #111827;
+  --card: #FFFFFF;
+  --card-fg: #111827;
+  --muted-fg: #64748B;
+  --border: #E2E8F0;
+  --section-alt: #F1F5F9;
 }
 
 .dark {
   --background: #020617;
   --foreground: #F1F5F9;
+  --card: #0F172A;
+  --card-fg: #F1F5F9;
+  --muted-fg: #94A3B8;
+  --border: #1E293B;
+  --section-alt: #0B1121;
 }
 
-/*
-  The default border color has changed to `currentColor` in Tailwind v4,
-  so we've added these compatibility styles to make sure everything still
-  looks as expected. See https://github.com/tailwindlabs/tailwindcss/issues/14069
-*/
 @layer base {
   *,
   ::after,
@@ -81,6 +92,7 @@
 }
 
 @layer utilities {
+  /* ── Gradient Text ── */
   .text-gradient {
     background: linear-gradient(135deg, #2563EB, #06B6D4);
     -webkit-background-clip: text;
@@ -95,50 +107,98 @@
     background-clip: text;
   }
 
+  /* ── Enhanced Glassmorphism ── */
   .glass {
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+  }
+
+  .dark .glass {
+    background: rgba(2, 6, 23, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.06);
   }
 
   .glass-dark {
-    background: rgba(2, 6, 23, 0.7);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: rgba(2, 6, 23, 0.6);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
     border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
   }
 
+  .glass-card {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+  }
+
+  .dark .glass-card {
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .glass-card-dark {
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .glass-card-hover {
+    transition: all 0.3s ease;
+  }
+  .glass-card-hover:hover {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(24px);
+    box-shadow: 0 8px 40px rgba(37, 99, 235, 0.08);
+    border-color: rgba(37, 99, 235, 0.15);
+  }
+
+  .dark .glass-card-hover:hover {
+    background: rgba(15, 23, 42, 0.7);
+    box-shadow: 0 8px 40px rgba(6, 182, 212, 0.06);
+    border-color: rgba(6, 182, 212, 0.15);
+  }
+
+  /* ── Soft Shadows ── */
   .shadow-soft {
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
   }
-
+  .dark .shadow-soft {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
   .shadow-medium {
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.08);
   }
-
+  .dark .shadow-medium {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -2px rgba(0, 0, 0, 0.25);
+  }
   .shadow-strong {
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
   }
-
   .shadow-glow {
-    box-shadow: 0 0 20px rgba(37, 99, 235, 0.15);
+    box-shadow: 0 0 24px rgba(37, 99, 235, 0.15);
+  }
+  .shadow-glow-accent {
+    box-shadow: 0 0 24px rgba(6, 182, 212, 0.15);
   }
 
+  /* ── Section Layout ── */
   .section-padding {
     padding: 5rem 1.5rem;
   }
-
   @media (min-width: 768px) {
-    .section-padding {
-      padding: 7rem 2rem;
-    }
+    .section-padding { padding: 7rem 2rem; }
   }
-
   @media (min-width: 1024px) {
-    .section-padding {
-      padding: 8rem 2rem;
-    }
+    .section-padding { padding: 8rem 2rem; }
   }
 
   .container-section {
@@ -147,10 +207,10 @@
     width: 100%;
   }
 
+  /* ── Gradient Border ── */
   .gradient-border {
     position: relative;
   }
-
   .gradient-border::before {
     content: '';
     position: absolute;
@@ -164,13 +224,18 @@
     mask-composite: exclude;
   }
 
+  /* ── Grid Patterns ── */
   .bg-grid {
     background-image:
       linear-gradient(rgba(37, 99, 235, 0.03) 1px, transparent 1px),
       linear-gradient(90deg, rgba(37, 99, 235, 0.03) 1px, transparent 1px);
     background-size: 60px 60px;
   }
-
+  .dark .bg-grid {
+    background-image:
+      linear-gradient(rgba(37, 99, 235, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
+  }
   .bg-grid-dark {
     background-image:
       linear-gradient(rgba(6, 182, 212, 0.05) 1px, transparent 1px),
@@ -178,6 +243,7 @@
     background-size: 60px 60px;
   }
 
+  /* ── Background Orbs ── */
   .blur-shape {
     position: absolute;
     border-radius: 50%;
@@ -185,20 +251,75 @@
     opacity: 0.3;
     pointer-events: none;
   }
+  .blur-shape-sm {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.2;
+    pointer-events: none;
+  }
 
+  /* ── Animations ── */
   @keyframes float {
     0%, 100% { transform: translateY(0px); }
     50% { transform: translateY(-20px); }
   }
-
+  @keyframes float-xl {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33% { transform: translateY(-15px) rotate(1deg); }
+    66% { transform: translateY(-5px) rotate(-1deg); }
+  }
   @keyframes pulse-slow {
     0%, 100% { opacity: 0.4; }
     50% { opacity: 0.8; }
   }
-
   @keyframes shimmer {
     0% { background-position: -200% 0; }
     100% { background-position: 200% 0; }
+  }
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(37, 99, 235, 0.1); }
+    50% { box-shadow: 0 0 40px rgba(37, 99, 235, 0.2); }
+  }
+
+  .animate-float-xl {
+    animation: float-xl 8s ease-in-out infinite;
+  }
+
+  /* ── Misc ── */
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+  }
+  .dark .hover-lift:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+  }
+
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+  }
+
+  .glow-ring {
+    position: relative;
+  }
+  .glow-ring::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #2563EB, #06B6D4, #22C55E);
+    z-index: -1;
+    opacity: 0.3;
+    filter: blur(8px);
+    transition: opacity 0.3s ease;
+  }
+  .glow-ring:hover::after {
+    opacity: 0.6;
   }
 }
 
@@ -206,7 +327,6 @@
   from { height: 0; }
   to { height: var(--radix-accordion-content-height); }
 }
-
 @keyframes accordion-up {
   from { height: var(--radix-accordion-content-height); }
   to { height: 0; }

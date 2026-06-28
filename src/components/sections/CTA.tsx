@@ -15,10 +15,7 @@ export default function CTA() {
   };
 
   return (
-    <section
-      ref={ref}
-      className="relative overflow-hidden py-20 md:py-28"
-    >
+    <section id="cta" ref={ref} className="relative overflow-hidden py-20 md:py-28">
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-secondary via-secondary/95 to-gray-900" />
       <div className="absolute inset-0 bg-grid-dark opacity-30" />

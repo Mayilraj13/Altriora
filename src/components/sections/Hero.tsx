@@ -67,7 +67,7 @@ export default function Hero() {
     <section
       id="home"
       ref={sectionRef}
-      className="relative min-h-screen flex items-center overflow-hidden"
+      className="relative min-h-[85vh] flex items-center overflow-hidden"
       style={{
         background:
           "linear-gradient(180deg, #020617 0%, #0F172A 60%, #0B1121 100%)",
@@ -186,7 +186,7 @@ export default function Hero() {
 
       {/* ── Main Content ── */}
       <motion.div
-        className="container-section px-6 pt-32 pb-20 md:pt-40 md:pb-28 relative z-10"
+        className="container-section px-6 pt-24 pb-16 md:pt-28 md:pb-20 relative z-10"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -203,7 +203,7 @@ export default function Hero() {
           {/* Headline */}
           <motion.h1
             variants={itemVariants}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-7xl font-bold leading-tight text-white"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-white"
           >
             Build Powerful{" "}
             <span className="text-gradient">Websites</span>
@@ -216,7 +216,7 @@ export default function Hero() {
           {/* Subheading */}
           <motion.p
             variants={itemVariants}
-            className="mt-6 text-base sm:text-lg md:text-xl text-white/60 max-w-2xl mx-auto leading-relaxed"
+            className="mt-5 text-sm sm:text-base md:text-lg text-white/60 max-w-2xl mx-auto leading-relaxed"
           >
             We help businesses transform ideas into scalable digital products
             with cutting-edge technologies and exceptional user experiences.
@@ -254,7 +254,7 @@ export default function Hero() {
         {/* ── Trusted By ── */}
         <motion.div
           variants={itemVariants}
-          className="mt-20 md:mt-28 text-center"
+          className="mt-14 md:mt-16 text-center"
         >
           <p className="text-xs uppercase tracking-[0.2em] text-white/40 mb-5">
             Trusted by businesses across industries
