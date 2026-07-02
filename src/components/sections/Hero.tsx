@@ -21,7 +21,6 @@ export default function Hero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const [wordIndex, setWordIndex] = useState(0);
-  const [mounted, setMounted] = useState(false);
 
   // ── Canvas size sync ───────────────────────────────────────
   const syncCanvasSize = useCallback(() => {
@@ -39,7 +38,6 @@ export default function Hero() {
 
   // ── WebGL Fluid Simulation ─────────────────────────────────
   useEffect(() => {
-    setMounted(true);
     const canvas = canvasRef.current;
     const section = sectionRef.current;
     if (!canvas || !section) return;
@@ -85,12 +83,11 @@ export default function Hero() {
 
   // ── Text loop tick ─────────────────────────────────────────
   useEffect(() => {
-    if (!mounted) return;
     const interval = setInterval(() => {
       setWordIndex((i) => (i + 1) % DYNAMIC_WORDS.length);
     }, 2800);
     return () => clearInterval(interval);
-  }, [mounted]);
+  }, []);
 
   // ── Scroll handler ─────────────────────────────────────────
   const scrollTo = useCallback((href: string) => {
