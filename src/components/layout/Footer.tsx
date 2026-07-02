@@ -42,7 +42,7 @@ export default function Footer() {
                 Let&apos;s discuss your project and create something extraordinary together.
               </p>
             </div>
-            <a href="mailto:hello@jaynox.com">
+            <a href="mailto:hello@altriora.com">
               <Button variant="gradient" size="xl" className="rounded-full group">
                 Start Your Project
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -58,8 +58,8 @@ export default function Footer() {
           {/* Brand */}
           <div className="space-y-6">
             <div className="flex items-center gap-2">
-              <span className="text-primary text-3xl font-extrabold">J</span>
-              <span className="text-white text-2xl font-semibold">aynox</span>
+              <span className="text-primary text-3xl font-extrabold">A</span>
+              <span className="text-white text-2xl font-semibold">ltriora</span>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed">
               Building digital products that grow your business. We transform ideas into
@@ -207,7 +207,7 @@ export default function Footer() {
       <div className="relative z-10 border-t border-white/10">
         <div className="container-section px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-gray-500 text-sm">
-            &copy; {currentYear} Jaynox. All rights reserved.
+            &copy; {currentYear} Altriora. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <a href="#" className="text-gray-500 hover:text-primary text-sm transition-colors">

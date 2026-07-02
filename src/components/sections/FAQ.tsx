@@ -97,7 +97,7 @@ export default function FAQ() {
               Frequently Asked Questions
             </h2>
             <p className="mt-4 text-lg text-gray-600">
-              Everything you need to know about working with Jaynox
+              Everything you need to know about working with Altriora
             </p>
           </motion.div>
 

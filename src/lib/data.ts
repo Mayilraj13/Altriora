@@ -1,16 +1,16 @@
 // ============================================================
-// Jaynox — Premium Digital Solutions Agency — Content Data
+// Altriora — Premium Digital Solutions Agency — Content Data
 // All text is realistic business copy, not placeholder lorem ipsum
 // ============================================================
 
 export const siteConfig = {
-  name: "Jaynox",
+  name: "Altriora",
   tagline: "Building Digital Products That Grow Your Business.",
   description:
     "We help businesses transform ideas into scalable digital products with cutting-edge technologies and exceptional user experiences.",
-  url: "https://jaynox.com",
+  url: "https://altriora.com",
   ogImage: "/og.jpg",
-  email: "hello@jaynox.com",
+  email: "hello@altriora.com",
   phone: "+1 (555) 123-4567",
   address: "123 Innovation Drive, Suite 400, San Francisco, CA 94105",
 };
@@ -259,7 +259,7 @@ export const portfolioItems = [
     tech: "Next.js • Tailwind CSS • Node.js",
     description:
       "A modern restaurant website with online reservations, digital menu, and delivery integration for a premium Italian dining experience.",
-    image: "/portfolio/restaurant.jpg",
+    image: "/portfolio/restaurant.svg",
     gradient: "from-amber-500 to-orange-600",
     liveUrl: "#",
     githubUrl: "#",
@@ -270,7 +270,7 @@ export const portfolioItems = [
     tech: "React • Django • PostgreSQL",
     description:
       "Comprehensive school management system with attendance tracking, grade management, parent communication, and fee collection.",
-    image: "/portfolio/school.jpg",
+    image: "/portfolio/school.svg",
     gradient: "from-blue-500 to-cyan-600",
     liveUrl: "#",
     githubUrl: "#",
@@ -281,7 +281,7 @@ export const portfolioItems = [
     tech: "Next.js • FastAPI • MongoDB",
     description:
       "Hospital management platform with patient records, appointment scheduling, pharmacy management, and insurance integration.",
-    image: "/portfolio/hospital.jpg",
+    image: "/portfolio/hospital.svg",
     gradient: "from-red-500 to-pink-600",
     liveUrl: "#",
     githubUrl: "#",
@@ -292,7 +292,7 @@ export const portfolioItems = [
     tech: "Vue.js • Express • Firebase",
     description:
       "A fitness center website with membership management, class scheduling, trainer profiles, and online payment processing.",
-    image: "/portfolio/gym.jpg",
+    image: "/portfolio/gym.svg",
     gradient: "from-green-500 to-emerald-600",
     liveUrl: "#",
     githubUrl: "#",
@@ -303,7 +303,7 @@ export const portfolioItems = [
     tech: "React • Node.js • MySQL",
     description:
       "Travel booking platform with flight and hotel search, itinerary planning, user reviews, and secure payment gateway.",
-    image: "/portfolio/travel.jpg",
+    image: "/portfolio/travel.svg",
     gradient: "from-purple-500 to-indigo-600",
     liveUrl: "#",
     githubUrl: "#",
@@ -314,7 +314,7 @@ export const portfolioItems = [
     tech: "Next.js • Python • AWS",
     description:
       "Real estate marketplace with property listings, virtual tours, mortgage calculator, and agent dashboard.",
-    image: "/portfolio/realestate.jpg",
+    image: "/portfolio/realestate.svg",
     gradient: "from-cyan-500 to-teal-600",
     liveUrl: "#",
     githubUrl: "#",
@@ -325,7 +325,7 @@ export const portfolioItems = [
     tech: "Flutter • Node.js • MongoDB",
     description:
       "Food delivery mobile app with real-time tracking, restaurant management, order scheduling, and push notifications.",
-    image: "/portfolio/food.jpg",
+    image: "/portfolio/food.svg",
     gradient: "from-orange-500 to-red-600",
     liveUrl: "#",
     githubUrl: "#",
@@ -336,7 +336,7 @@ export const portfolioItems = [
     tech: "React • Django • PostgreSQL",
     description:
       "Customer relationship management dashboard with sales pipeline tracking, analytics, email integration, and team collaboration.",
-    image: "/portfolio/crm.jpg",
+    image: "/portfolio/crm.svg",
     gradient: "from-blue-600 to-violet-600",
     liveUrl: "#",
     githubUrl: "#",
@@ -347,7 +347,7 @@ export const portfolioItems = [
     tech: "Vue.js • FastAPI • MySQL",
     description:
       "Automated billing and invoicing system with recurring payments, tax calculation, report generation, and multi-currency support.",
-    image: "/portfolio/billing.jpg",
+    image: "/portfolio/billing.svg",
     gradient: "from-indigo-500 to-purple-600",
     liveUrl: "#",
     githubUrl: "#",
@@ -358,7 +358,7 @@ export const portfolioItems = [
     tech: "Next.js • Express • Stripe",
     description:
       "Full-featured ecommerce platform with product management, cart, checkout, inventory tracking, and analytics dashboard.",
-    image: "/portfolio/ecommerce.jpg",
+    image: "/portfolio/ecommerce.svg",
     gradient: "from-pink-500 to-rose-600",
     liveUrl: "#",
     githubUrl: "#",
@@ -369,7 +369,7 @@ export const portfolioItems = [
     tech: "Python • OpenAI • LangChain",
     description:
       "Intelligent customer support chatbot with natural language understanding, knowledge base integration, and multi-channel deployment.",
-    image: "/portfolio/chatbot.jpg",
+    image: "/portfolio/chatbot.svg",
     gradient: "from-emerald-500 to-teal-600",
     liveUrl: "#",
     githubUrl: "#",
@@ -380,7 +380,7 @@ export const portfolioItems = [
     tech: "React • Node.js • MongoDB",
     description:
       "Inventory management system with real-time stock tracking, barcode scanning, supplier management, and demand forecasting.",
-    image: "/portfolio/inventory.jpg",
+    image: "/portfolio/inventory.svg",
     gradient: "from-slate-500 to-gray-600",
     liveUrl: "#",
     githubUrl: "#",
@@ -433,9 +433,10 @@ export const testimonials = [
     name: "Sarah Chen",
     company: "TechFlow Inc.",
     role: "CEO",
+    email: "sarah.chen@techflow.com",
     rating: 5,
     review:
-      "Jaynox transformed our outdated platform into a modern, high-performance solution. Their team's attention to detail and technical expertise exceeded our expectations. Our user engagement increased by 240% within three months of launch.",
+      "Altriora transformed our outdated platform into a modern, high-performance solution. Their team's attention to detail and technical expertise exceeded our expectations. Our user engagement increased by 240% within three months of launch.",
     image: "/testimonials/1.jpg",
     initials: "SC",
   },
@@ -443,9 +444,10 @@ export const testimonials = [
     name: "Marcus Rodriguez",
     company: "GreenLeaf Restaurants",
     role: "Founder",
+    email: "marcus@greenleaf.co",
     rating: 5,
     review:
-      "The restaurant website and booking system Jaynox built for us is simply outstanding. Online reservations increased by 180%, and our customers love the seamless experience. Truly a game-changer for our business.",
+      "The restaurant website and booking system Altriora built for us is simply outstanding. Online reservations increased by 180%, and our customers love the seamless experience. Truly a game-changer for our business.",
     image: "/testimonials/2.jpg",
     initials: "MR",
   },
@@ -453,9 +455,10 @@ export const testimonials = [
     name: "Priya Sharma",
     company: "EduPrime Schools",
     role: "Director",
+    email: "priya.sharma@eduprime.in",
     rating: 5,
     review:
-      "Implementing the school management ERP from Jaynox streamlined all our operations. Attendance tracking, fee management, and parent communication are now effortless. Best investment we've made for our institution.",
+      "Implementing the school management ERP from Altriora streamlined all our operations. Attendance tracking, fee management, and parent communication are now effortless. Best investment we've made for our institution.",
     image: "/testimonials/3.jpg",
     initials: "PS",
   },
@@ -463,9 +466,10 @@ export const testimonials = [
     name: "James Wilson",
     company: "MedCore Hospitals",
     role: "CTO",
+    email: "jwilson@medcore.com",
     rating: 5,
     review:
-      "Jaynox delivered a hospital management system that transformed our patient care workflow. The AI-powered appointment scheduling and electronic health records integration saved us countless hours. Highly recommended.",
+      "Altriora delivered a hospital management system that transformed our patient care workflow. The AI-powered appointment scheduling and electronic health records integration saved us countless hours. Highly recommended.",
     image: "/testimonials/4.jpg",
     initials: "JW",
   },
@@ -473,9 +477,10 @@ export const testimonials = [
     name: "Aisha Patel",
     company: "ShopWave Ecommerce",
     role: "Founder",
+    email: "aisha@shopwave.com",
     rating: 4,
     review:
-      "Our ecommerce platform built by Jaynx is beautiful and functional. The checkout experience is smooth, and the admin dashboard gives us complete control. Sales have grown 150% since launch.",
+      "Our ecommerce platform built by Altriora is beautiful and functional. The checkout experience is smooth, and the admin dashboard gives us complete control. Sales have grown 150% since launch.",
     image: "/testimonials/5.jpg",
     initials: "AP",
   },
@@ -483,11 +488,45 @@ export const testimonials = [
     name: "David Kim",
     company: "HomeScout Realty",
     role: "CEO",
+    email: "david@homescout.com",
     rating: 5,
     review:
-      "The real estate portal Jaynox created for us is a masterpiece. Virtual tours, mortgage calculator, and agent tools — everything our agents and clients need. Property inquiries increased by 300%.",
+      "The real estate portal Altriora created for us is a masterpiece. Virtual tours, mortgage calculator, and agent tools — everything our agents and clients need. Property inquiries increased by 300%.",
     image: "/testimonials/6.jpg",
     initials: "DK",
+  },
+  {
+    name: "Liam O'Brien",
+    company: "FitZone Gym",
+    role: "Owner",
+    email: "liam@fitzone.fit",
+    rating: 5,
+    review:
+      "The gym management system transformed how we run our business. Member check-ins, class bookings, and billing are now fully automated. Our members love the mobile app. Increased retention by 60%.",
+    image: "/testimonials/7.jpg",
+    initials: "LO",
+  },
+  {
+    name: "Emma Johansson",
+    company: "Wanderlust Travels",
+    role: "Director",
+    email: "emma@wanderlust.se",
+    rating: 5,
+    review:
+      "Altriora built a stunning travel booking platform for us. The user experience is exceptional, and our customers love the seamless booking process. Revenue from online bookings tripled within two months.",
+    image: "/testimonials/8.jpg",
+    initials: "EJ",
+  },
+  {
+    name: "Raj Mehta",
+    company: "AssistBot AI",
+    role: "CTO",
+    email: "raj@assistbot.ai",
+    rating: 4,
+    review:
+      "The AI chatbot Altriora developed integrates perfectly with our existing systems. Response times dropped from hours to seconds, and customer satisfaction scores improved dramatically. Great technical partnership.",
+    image: "/testimonials/9.jpg",
+    initials: "RM",
   },
 ];
 
@@ -538,7 +577,7 @@ export const faqItems = [
       "Yes, we offer white-label development services for agencies and consultancies. You can resell our development services under your own brand. We handle the technical execution while you maintain the client relationship. Contact us to discuss partnership terms and volume pricing.",
   },
   {
-    question: "How do we get started with Jaynox?",
+    question: "How do we get started with Altriora?",
     answer:
       "Getting started is simple. Click the 'Book Free Consultation' button on our site, call us, or email us. We'll schedule a free discovery call to understand your project, discuss your goals, and provide a tailored proposal with timeline and pricing. No commitment required — we're here to help you make an informed decision.",
   },

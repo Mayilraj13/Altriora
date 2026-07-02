@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient>
+  </defs>
+  <rect fill="url(#bg)" width="800" height="600"/>
+  <g opacity="0.08"><circle cx="700" cy="-30" r="280" fill="#fff"/><circle cx="80" cy="500" r="200" fill="#fff"/></g>
+  <!-- Receipt/document -->
+  <rect x="330" y="150" width="140" height="200" rx="6" fill="none" stroke="#fff" stroke-width="2.5" opacity="0.7"/>
+  <path d="M330 180 L470 180" stroke="#fff" stroke-width="1" opacity="0.15"/>
+  <path d="M330 190 L470 190" stroke="#fff" stroke-width="1" opacity="0.15"/>
+  <!-- Receipt lines -->
+  <line x1="350" y1="210" x2="450" y2="210" stroke="#fff" stroke-width="1.5" opacity="0.45"/>
+  <line x1="350" y1="225" x2="450" y2="225" stroke="#fff" stroke-width="1.5" opacity="0.45"/>
+  <line x1="350" y1="240" x2="400" y2="240" stroke="#fff" stroke-width="1.5" opacity="0.45"/>
+  <!-- Dollar sign -->
+  <text x="400" y="240" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#fff" opacity="0.9" text-anchor="middle">$</text>
+  <line x1="350" y1="270" x2="450" y2="270" stroke="#fff" stroke-width="1.5" opacity="0.45"/>
+  <line x1="350" y1="285" x2="430" y2="285" stroke="#fff" stroke-width="1.5" opacity="0.45"/>
+  <line x1="350" y1="300" x2="420" y2="300" stroke="#fff" stroke-width="1.5" opacity="0.45"/>
+  <line x1="350" y1="315" x2="450" y2="315" stroke="#fff" stroke-width="1.5" opacity="0.45"/>
+  <!-- Total line -->
+  <line x1="350" y1="335" x2="450" y2="335" stroke="#fff" stroke-width="2" opacity="0.7"/>
+  <!-- Checkmark -->
+  <path d="M380 355 L395 370 L430 340" fill="none" stroke="#fff" stroke-width="2.5" opacity="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="465" font-family="system-ui,sans-serif" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">InvoicePro Billing</text>
+  <rect x="335" y="485" width="130" height="3" rx="1.5" fill="#fff" opacity="0.4"/>
+  <text x="400" y="515" font-family="system-ui,sans-serif" font-size="14" fill="#fff" opacity="0.7" text-anchor="middle">Billing &amp; Invoicing</text>
+</svg>

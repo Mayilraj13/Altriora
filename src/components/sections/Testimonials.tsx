@@ -86,6 +86,14 @@ export default function Testimonials() {
                   <div className="text-xs text-gray-500">
                     {testimonial.role}, {testimonial.company}
                   </div>
+                  {testimonial.email && (
+                    <a
+                      href={`mailto:${testimonial.email}`}
+                      className="text-[11px] text-primary/70 hover:text-primary transition-colors mt-0.5 block"
+                    >
+                      {testimonial.email}
+                    </a>
+                  )}
                 </div>
               </div>
             </motion.div>

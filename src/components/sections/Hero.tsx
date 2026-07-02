@@ -1,285 +1,212 @@
 "use client";
 
-import { useRef } from "react";
-import { motion } from "framer-motion";
-import {
-  Code2,
-  BarChart3,
-  Sparkles,
-  Zap,
-  Globe,
-  Smartphone,
-  Brain,
-  ArrowRight,
-  Play,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { useEffect, useRef, useState, useCallback } from "react";
 
-const scrollToSection = (href: string) => {
-  const el = document.querySelector(href);
-  if (el) el.scrollIntoView({ behavior: "smooth" });
-};
-
-const trustedIndustries = [
-  "Startups",
-  "E-Commerce",
-  "Healthcare",
-  "Education",
-  "Real Estate",
-  "Fintech",
-  "Hospitality",
-  "Entertainment",
+// ─── Text loop data ──────────────────────────────────────────
+const DYNAMIC_WORDS = [
+  "Align",
+  "Design",
+  "Begin",
+  "Market",
+  "Brand",
+  "UI/UX",
+  "Develop",
 ];
 
-const floatingIcons = [
-  { Icon: Code2, className: "top-[15%] left-[8%] text-primary/30" },
-  { Icon: BarChart3, className: "top-[25%] right-[12%] text-accent/30" },
-  { Icon: Sparkles, className: "top-[45%] left-[5%] text-yellow-400/30" },
-  { Icon: Zap, className: "top-[60%] right-[8%] text-primary/30" },
-  { Icon: Globe, className: "top-[35%] left-[12%] text-accent/25" },
-  { Icon: Smartphone, className: "top-[70%] left-[10%] text-primary/25" },
-  { Icon: Brain, className: "top-[50%] right-[6%] text-green-400/30" },
-  { Icon: Play, className: "top-[20%] right-[15%] text-accent/25" },
-];
+const PHRASE_PREFIX =
+  "We're a creative agency that builds Experiences, Products and Brands to";
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.12, delayChildren: 0.2 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] as const },
-  },
-};
-
+// ─── Hero ─────────────────────────────────────────────────────
 export default function Hero() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
+  const [wordIndex, setWordIndex] = useState(0);
+  const [mounted, setMounted] = useState(false);
+
+  // ── Canvas size sync ───────────────────────────────────────
+  const syncCanvasSize = useCallback(() => {
+    const canvas = canvasRef.current;
+    const section = sectionRef.current;
+    if (!canvas || !section) return;
+    const rect = section.getBoundingClientRect();
+    const w = Math.round(rect.width);
+    const h = Math.round(rect.height);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+  }, []);
+
+  // ── WebGL Fluid Simulation ─────────────────────────────────
+  useEffect(() => {
+    setMounted(true);
+    const canvas = canvasRef.current;
+    const section = sectionRef.current;
+    if (!canvas || !section) return;
+
+    // Size the canvas to match the section
+    syncCanvasSize();
+
+    let fluidCleanup: (() => void) | undefined;
+
+    // Resize observer — keep canvas in sync
+    const ro = new ResizeObserver(() => {
+      syncCanvasSize();
+    });
+    ro.observe(section);
+
+    import("@/lib/webgl-fluid-cursor").then((mod) => {
+      const WebGLFluid = mod.default || mod;
+      const opts = {
+        IMMEDIATE: true,
+        TRIGGER: "hover",
+        AUTO: false,
+        SIM_RESOLUTION: 256,
+        DYE_RESOLUTION: 1024,
+        SPLAT_COUNT: 8,
+        COLORFUL: true,
+        COLOR_UPDATE_SPEED: 10,
+        TRANSPARENT: true,
+        BLOOM: true,
+        BLOOM_INTENSITY: 0.6,
+        BLOOM_THRESHOLD: 0.3,
+        BLOOM_SOFT_KNEE: 0.5,
+        SUNRAYS: false,
+      } as const;
+      const destroy = WebGLFluid(canvas, opts);
+      fluidCleanup = typeof destroy === "function" ? destroy : undefined;
+    });
+
+    return () => {
+      ro.disconnect();
+      if (fluidCleanup) fluidCleanup();
+    };
+  }, [syncCanvasSize]);
+
+  // ── Text loop tick ─────────────────────────────────────────
+  useEffect(() => {
+    if (!mounted) return;
+    const interval = setInterval(() => {
+      setWordIndex((i) => (i + 1) % DYNAMIC_WORDS.length);
+    }, 2800);
+    return () => clearInterval(interval);
+  }, [mounted]);
+
+  // ── Scroll handler ─────────────────────────────────────────
+  const scrollTo = useCallback((href: string) => {
+    const el = document.querySelector(href);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  }, []);
+
+  const currentWord = DYNAMIC_WORDS[wordIndex];
 
   return (
     <section
       id="home"
       ref={sectionRef}
-      className="relative min-h-[85vh] flex items-center overflow-hidden"
-      style={{
-        background:
-          "linear-gradient(180deg, #020617 0%, #0F172A 60%, #0B1121 100%)",
-      }}
+      className="relative min-h-screen flex items-center overflow-hidden bg-[#f9f9f9]"
     >
-      {/* ── Animated Gradient Orbs ── */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Top-left cyan orb */}
-        <div
-          className="blur-shape animate-float"
-          style={{
-            width: "500px",
-            height: "500px",
-            top: "-10%",
-            left: "-5%",
-            background:
-              "radial-gradient(circle, rgba(6,182,212,0.15) 0%, transparent 70%)",
-            opacity: 0.5,
-          }}
-        />
-        {/* Center-right blue orb */}
-        <div
-          className="blur-shape animate-float-delayed"
-          style={{
-            width: "600px",
-            height: "600px",
-            top: "20%",
-            right: "-10%",
-            background:
-              "radial-gradient(circle, rgba(37,99,235,0.12) 0%, transparent 70%)",
-            opacity: 0.4,
-          }}
-        />
-        {/* Bottom-left purple orb */}
-        <div
-          className="blur-shape animate-pulse-slow"
-          style={{
-            width: "400px",
-            height: "400px",
-            bottom: "-5%",
-            left: "10%",
-            background:
-              "radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 70%)",
-            opacity: 0.3,
-          }}
-        />
-      </div>
-
-      {/* ── Grid Pattern Overlay ── */}
-      <div className="absolute inset-0 bg-grid-dark opacity-40 pointer-events-none" />
-
-      {/* ── Floating Icons (desktop only) ── */}
-      <div className="hidden lg:block absolute inset-0 pointer-events-none">
-        {floatingIcons.map((item, i) => (
-          <div
-            key={i}
-            className={cn(
-              "absolute",
-              i % 2 === 0 ? "animate-float" : "animate-float-delayed",
-              item.className
-            )}
-          >
-            <item.Icon size={32} />
-          </div>
-        ))}
-
-        {/* Code snippet card */}
-        <motion.div
-          className="absolute top-[18%] right-[18%] glass-dark rounded-xl p-3 shadow-lg border border-white/5"
-          animate={{ y: [0, -12, 0] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <Code2 className="text-primary" size={20} />
-          <div className="mt-1.5 space-y-1">
-            <div className="h-1.5 w-16 rounded-full bg-primary/20" />
-            <div className="h-1.5 w-12 rounded-full bg-accent/20" />
-          </div>
-        </motion.div>
-
-        {/* Analytics card */}
-        <motion.div
-          className="absolute top-[55%] left-[6%] glass-dark rounded-xl p-3 shadow-lg border border-white/5"
-          animate={{ y: [0, 10, 0] }}
-          transition={{
-            duration: 6,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 1,
-          }}
-        >
-          <BarChart3 className="text-accent" size={20} />
-          <div className="mt-1.5 space-y-1">
-            <div className="h-1.5 w-14 rounded-full bg-accent/20" />
-            <div className="h-1.5 w-10 rounded-full bg-primary/20" />
-          </div>
-        </motion.div>
-
-        {/* AI brain card */}
-        <motion.div
-          className="absolute bottom-[25%] right-[10%] glass-dark rounded-xl p-3 shadow-lg border border-white/5"
-          animate={{ y: [0, -10, 0] }}
-          transition={{
-            duration: 5.5,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 2,
-          }}
-        >
-          <Brain className="text-green-400" size={20} />
-          <div className="mt-1.5 space-y-1">
-            <div className="h-1.5 w-12 rounded-full bg-green-400/20" />
-            <div className="h-1.5 w-8 rounded-full bg-accent/20" />
-          </div>
-        </motion.div>
-      </div>
-
-      {/* ── Main Content ── */}
-      <motion.div
-        className="container-section px-6 pt-24 pb-16 md:pt-28 md:pb-20 relative z-10"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        <div className="max-w-4xl mx-auto text-center">
-          {/* Eyebrow badge */}
-          <motion.div variants={itemVariants} className="mb-6">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest bg-primary/10 text-primary border border-primary/20">
-              <Sparkles size={14} />
-              Award-Winning Digital Agency
-            </span>
-          </motion.div>
-
-          {/* Headline */}
-          <motion.h1
-            variants={itemVariants}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-white"
-          >
-            Build Powerful{" "}
-            <span className="text-gradient">Websites</span>
-            {", "}
-            <span className="text-gradient">Mobile Apps</span> &{" "}
-            <span className="text-gradient-alt">AI Solutions</span>{" "}
-            That Accelerate Business Growth.
-          </motion.h1>
-
-          {/* Subheading */}
-          <motion.p
-            variants={itemVariants}
-            className="mt-5 text-sm sm:text-base md:text-lg text-white/60 max-w-2xl mx-auto leading-relaxed"
-          >
-            We help businesses transform ideas into scalable digital products
-            with cutting-edge technologies and exceptional user experiences.
-          </motion.p>
-
-          {/* CTA Buttons */}
-          <motion.div
-            variants={itemVariants}
-            className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
-          >
-            <Button
-              variant="gradient"
-              size="xl"
-              className="rounded-full group"
-              onClick={() => scrollToSection("#contact")}
-            >
-              Get Free Consultation
-              <ArrowRight
-                size={18}
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </Button>
-            <Button
-              variant="outline"
-              size="xl"
-              className="rounded-full border-white/20 text-white hover:bg-white/10 hover:border-white/40"
-              onClick={() => scrollToSection("#portfolio")}
-            >
-              <Play size={18} />
-              View Portfolio
-            </Button>
-          </motion.div>
-        </div>
-
-        {/* ── Trusted By ── */}
-        <motion.div
-          variants={itemVariants}
-          className="mt-14 md:mt-16 text-center"
-        >
-          <p className="text-xs uppercase tracking-[0.2em] text-white/40 mb-5">
-            Trusted by businesses across industries
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-2.5 max-w-3xl mx-auto">
-            {trustedIndustries.map((industry) => (
-              <span
-                key={industry}
-                className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-white/60 border border-white/10 hover:bg-white/10 hover:text-white/80 transition-colors duration-300"
-              >
-                {industry}
-              </span>
-            ))}
-          </div>
-        </motion.div>
-      </motion.div>
-
-      {/* ── Bottom fade transition ── */}
-      <div
-        className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none"
-        style={{
-          background:
-            "linear-gradient(to bottom, transparent, #F8FAFC)",
-        }}
+      {/* ── Fluid Simulation Canvas (fills the section) ── */}
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 w-full h-full"
+        style={{ touchAction: "none" }}
       />
+
+      {/* ── Subtle bottom fade to next section ── */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none bg-gradient-to-t from-[#f9f9f9] to-transparent z-[2]" />
+
+      {/* ── Main Content (mix-blend-mode: difference) ── */}
+      <div
+        className="relative z-10 w-full mx-auto px-6 md:px-12 lg:px-16 pt-28 pb-24 md:pt-36 md:pb-32"
+        style={{ mixBlendMode: "difference", color: "#ffffff" }}
+      >
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* ── Left Column: Text ── */}
+          <div className="max-w-xl">
+            <p className="text-sm md:text-base font-medium tracking-[0.15em] uppercase mb-4 opacity-70">
+              Creative Digital Agency
+            </p>
+
+            <h1 className="text-[clamp(1.75rem,5vw,3.5rem)] font-bold leading-[1.15] tracking-tight">
+              {PHRASE_PREFIX}{" "}
+              <span
+                key={currentWord}
+                className="inline-block transition-all duration-500"
+              >
+                {currentWord}.
+              </span>
+            </h1>
+
+            <p className="mt-5 text-sm md:text-base leading-relaxed opacity-60 max-w-lg">
+              We craft purpose-driven digital experiences that grow
+              businesses, delight users, and stand the test of time.
+            </p>
+
+            {/* CTA Buttons */}
+            <div className="mt-10 flex flex-wrap gap-4">
+              <button
+                onClick={() => scrollTo("#contact")}
+                className="px-8 py-3.5 rounded-full text-sm font-semibold bg-white/10 backdrop-blur-sm border border-white/30 hover:bg-white/20 transition-all duration-300 active:scale-[0.97]"
+              >
+                Start a Project
+              </button>
+              <button
+                onClick={() => scrollTo("#portfolio")}
+                className="px-8 py-3.5 rounded-full text-sm font-semibold border border-white/20 hover:bg-white/10 transition-all duration-300 active:scale-[0.97]"
+              >
+                View Our Work
+              </button>
+            </div>
+          </div>
+
+          {/* ── Right Column: "Re." Box ── */}
+          <div className="flex flex-col items-center lg:items-end justify-center">
+            <div className="relative group">
+              {/* Neon-green "Re." box */}
+              <div
+                className="
+                  relative inline-flex items-center justify-center
+                  w-[180px] h-[180px] md:w-[240px] md:h-[240px] lg:w-[280px] lg:h-[280px]
+                  rounded-3xl
+                  bg-[#00ff66]/10
+                  border-2 border-[#00ff66]/40
+                  shadow-[0_0_40px_rgba(0,255,102,0.15)]
+                  group-hover:shadow-[0_0_60px_rgba(0,255,102,0.25)]
+                  transition-all duration-500
+                  overflow-hidden
+                "
+              >
+                {/* Inner glow animation */}
+                <div className="absolute inset-0 bg-gradient-to-br from-[#00ff66]/5 via-transparent to-[#00ff66]/10 animate-pulse" />
+
+                <span
+                  className="
+                    relative text-[clamp(3.5rem,8vw,6rem)] font-black leading-none tracking-tight
+                    text-[#00ff66]
+                    drop-shadow-[0_0_20px_rgba(0,255,102,0.3)]
+                  "
+                >
+                  Re.
+                </span>
+              </div>
+
+              {/* Changing word below */}
+              <div className="mt-4 md:mt-6 text-center lg:text-right">
+                <span
+                  key={currentWord + "-secondary"}
+                  className="
+                    text-[clamp(1.75rem,4vw,3rem)] font-bold tracking-tight
+                    inline-block transition-all duration-500
+                  "
+                >
+                  {currentWord}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

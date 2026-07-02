@@ -8,6 +8,7 @@ export interface ProjectData {
   category: string;
   tech: string;
   description: string;
+  image?: string;
   gradient: string;
   liveUrl: string;
   githubUrl: string;
@@ -26,11 +27,12 @@ export default function ProjectCard({ project }: { project: ProjectData }) {
   return (
     <motion.div
       variants={cardVariants}
-      className="group relative overflow-hidden rounded-2xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900/60 shadow-soft hover-lift transition-all duration-300"
+      className="group relative overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-soft hover-lift transition-all duration-300"
     >
       {/* Project Image Placeholder */}
       <div
         className={`relative h-44 overflow-hidden bg-gradient-to-br ${project.gradient}`}
+        style={project.image ? { backgroundImage: `url(${project.image})`, backgroundSize: 'cover', backgroundPosition: 'center' } : {}}
       >
         <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
         <div className="absolute bottom-3 left-4">
@@ -67,14 +69,14 @@ export default function ProjectCard({ project }: { project: ProjectData }) {
 
       {/* Project Info */}
       <div className="p-5">
-        <h3 className="mb-1 text-base font-semibold text-gray-900 dark:text-white">
+        <h3 className="mb-1 text-base font-semibold text-gray-900">
           {project.title}
         </h3>
-        <p className="mb-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400 line-clamp-2">
+        <p className="mb-3 text-sm leading-relaxed text-gray-600 line-clamp-2">
           {project.description}
         </p>
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-medium text-gray-400 dark:text-gray-500 uppercase tracking-wider">
+          <span className="text-[11px] font-medium text-gray-400 uppercase tracking-wider">
             {project.tech}
           </span>
           <a

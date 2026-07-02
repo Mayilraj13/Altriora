@@ -60,7 +60,7 @@ export default function WhyChooseUs() {
           className="mx-auto mb-14 max-w-2xl text-center"
         >
           <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-            Why Choose Jaynox?
+            Why Choose Altriora?
           </h2>
           <p className="mt-4 text-lg text-gray-600">
             What sets us apart from other digital agencies

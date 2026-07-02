@@ -3,7 +3,6 @@
 import { useEffect } from "react";
 import Hero from "@/components/sections/Hero";
 import TrustedBy from "@/components/sections/TrustedBy";
-import Statistics from "@/components/sections/Statistics";
 import Services from "@/components/sections/Services";
 import WhyChooseUs from "@/components/sections/WhyChooseUs";
 import Process from "@/components/sections/Process";
@@ -24,7 +23,7 @@ export default function Home() {
       if (anchor) {
         e.preventDefault();
         const href = anchor.getAttribute("href");
-        if (href) {
+        if (href && href !== "#") {
           const el = document.querySelector(href);
           if (el) {
             el.scrollIntoView({ behavior: "smooth" });
@@ -40,7 +39,6 @@ export default function Home() {
     <>
       <Hero />
       <TrustedBy />
-      <Statistics />
       <Services />
       <WhyChooseUs />
       <Process />

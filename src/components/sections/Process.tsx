@@ -11,6 +11,7 @@ import {
   HeartHandshake,
   ArrowDown,
   ArrowRight,
+  ArrowLeft,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { processSteps } from "@/lib/data";
@@ -71,15 +72,53 @@ const iconBgColors = [
   "bg-indigo-100 text-indigo-600",
 ];
 
+function Card({ step, index }: { step: (typeof processSteps)[0]; index: number }) {
+  const Icon = iconMap[step.icon] || Search;
+  const isLastRow1 = index === 3;
+
+  return (
+    <motion.div variants={cardVariants} className="group relative">
+      {/* Down arrow break between rows (desktop, on last of row 1 = index 3) */}
+      {isLastRow1 && (
+        <div className="hidden lg:block absolute -bottom-[18px] left-1/2 -translate-x-1/2 z-20">
+          <ArrowDown className="h-5 w-5 text-primary/30" />
+        </div>
+      )}
+      <div
+        className={`relative overflow-hidden rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${cardAccents[index]} bg-white/80 backdrop-blur-sm hover:shadow-xl`}
+      >
+        <div
+          className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${numberColors[index]}`}
+        />
+        <div className="relative flex items-start justify-between mb-3">
+          <span
+            className={`inline-flex items-center justify-center h-10 w-10 rounded-xl text-sm font-bold text-white bg-gradient-to-br shadow-md ${numberColors[index]}`}
+          >
+            {step.step}
+          </span>
+          <span
+            className={`inline-flex h-9 w-9 items-center justify-center rounded-lg text-xs ${iconBgColors[index]}`}
+          >
+            <Icon className="h-4.5 w-4.5" />
+          </span>
+        </div>
+        <h3 className="mb-1.5 text-base font-bold text-gray-900">
+          {step.title}
+        </h3>
+        <p className="text-sm leading-relaxed text-gray-600">
+          {step.description}
+        </p>
+      </div>
+    </motion.div>
+  );
+}
+
 export default function Process() {
   return (
     <section id="process" className="relative overflow-hidden py-16 md:py-24">
-      {/* Animated gradient background */}
       <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-white to-blue-50/30" />
       <div className="absolute top-40 right-0 w-[500px] h-[500px] blur-shape bg-primary/5 rounded-full" />
       <div className="absolute bottom-20 left-0 w-[400px] h-[400px] blur-shape bg-accent/5 rounded-full" />
-
-      {/* Grid pattern overlay */}
       <div className="absolute inset-0 bg-grid opacity-40" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -103,80 +142,75 @@ export default function Process() {
           </p>
         </motion.div>
 
-        {/* Connected Step Cards Grid */}
+        {/* ── Desktop layout (lg+) ── */}
+        <div className="hidden lg:block">
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            className="grid grid-cols-4 gap-5"
+          >
+            {/* Row 1: steps 1-4 left to right */}
+            <Card step={processSteps[0]} index={0} />
+            <div className="relative">
+              <div className="absolute -left-[18px] top-[72px] z-20">
+                <ArrowRight className="h-5 w-5 text-primary/30" />
+              </div>
+              <Card step={processSteps[1]} index={1} />
+            </div>
+            <div className="relative">
+              <div className="absolute -left-[18px] top-[72px] z-20">
+                <ArrowRight className="h-5 w-5 text-primary/30" />
+              </div>
+              <Card step={processSteps[2]} index={2} />
+            </div>
+            <div className="relative">
+              <div className="absolute -left-[18px] top-[72px] z-20">
+                <ArrowRight className="h-5 w-5 text-primary/30" />
+              </div>
+              <Card step={processSteps[3]} index={3} />
+            </div>
+
+            {/* Spacer column to create a new row */}
+            <div className="col-span-4 h-5" />
+
+            {/* Row 2: steps 7, 6, 5 right-to-left with a blank first cell */}
+            <div />
+            <div className="relative">
+              <div className="absolute -right-[18px] top-[72px] z-20">
+                <ArrowLeft className="h-5 w-5 text-primary/30" />
+              </div>
+              <Card step={processSteps[6]} index={6} />
+            </div>
+            <div className="relative">
+              <div className="absolute -right-[18px] top-[72px] z-20">
+                <ArrowLeft className="h-5 w-5 text-primary/30" />
+              </div>
+              <Card step={processSteps[5]} index={5} />
+            </div>
+            <Card step={processSteps[4]} index={4} />
+          </motion.div>
+        </div>
+
+        {/* ── Mobile/tablet layout (< lg) ── */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
-          className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+          className="lg:hidden grid gap-5 sm:grid-cols-2"
         >
-          {processSteps.map((step, index) => {
-            const Icon = iconMap[step.icon] || Search;
-            const isLast = index === processSteps.length - 1;
-
-            return (
-              <motion.div
-                key={step.step}
-                variants={cardVariants}
-                className="group relative"
-              >
-                {/* Connecting line between cards (desktop) */}
-                {!isLast && index !== 3 && (
-                  <div className="hidden lg:block absolute -right-[18px] top-[72px] z-20">
-                    <ArrowRight className="h-5 w-5 text-primary/30" />
-                  </div>
-                )}
-                {/* Connection break after row 1 to row 2 - downward arrow on last of row 1 */}
-                {index === 3 && (
-                  <div className="hidden lg:block absolute -bottom-[18px] left-1/2 -translate-x-1/2 z-20">
-                    <ArrowDown className="h-5 w-5 text-primary/30" />
-                  </div>
-                )}
-
-                {/* Mobile connecting line */}
-                {!isLast && (
-                  <div className="lg:hidden absolute -bottom-[14px] left-1/2 -translate-x-1/2 z-20">
-                    <ArrowDown className="h-4 w-4 text-primary/20" />
-                  </div>
-                )}
-
-                {/* Card */}
-                <div
-                  className={`relative overflow-hidden rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${cardAccents[index]} bg-white/80 backdrop-blur-sm hover:shadow-xl`}
-                >
-                  {/* Subtle top gradient bar */}
-                  <div
-                    className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${numberColors[index]}`}
-                  />
-
-                  {/* Step Number - Large and bold behind the content */}
-                  <div className="relative flex items-start justify-between mb-3">
-                    <span
-                      className={`inline-flex items-center justify-center h-10 w-10 rounded-xl text-sm font-bold text-white bg-gradient-to-br shadow-md ${numberColors[index]}`}
-                    >
-                      {step.step}
-                    </span>
-
-                    {/* Icon */}
-                    <span
-                      className={`inline-flex h-9 w-9 items-center justify-center rounded-lg text-xs ${iconBgColors[index]}`}
-                    >
-                      <Icon className="h-4.5 w-4.5" />
-                    </span>
-                  </div>
-
-                  {/* Content */}
-                  <h3 className="mb-1.5 text-base font-bold text-gray-900">
-                    {step.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-gray-600">
-                    {step.description}
-                  </p>
+          {processSteps.map((step, index) => (
+            <div key={step.step} className="relative">
+              {index < processSteps.length - 1 && (
+                <div className="absolute -bottom-[14px] left-1/2 -translate-x-1/2 z-20">
+                  <ArrowDown className="h-4 w-4 text-primary/20" />
                 </div>
-              </motion.div>
-            );
-          })}
+              )}
+              <Card step={step} index={index} />
+            </div>
+          ))}
         </motion.div>
       </div>
     </section>

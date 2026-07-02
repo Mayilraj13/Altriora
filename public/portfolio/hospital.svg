@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ef4444"/><stop offset="100%" stop-color="#ec4899"/></linearGradient>
+  </defs>
+  <rect fill="url(#bg)" width="800" height="600"/>
+  <g opacity="0.08"><circle cx="700" cy="-20" r="260" fill="#fff"/><circle cx="100" cy="540" r="200" fill="#fff"/></g>
+  <!-- Medical cross -->
+  <rect x="365" y="180" width="70" height="180" rx="8" fill="#fff" opacity="0.8"/>
+  <rect x="310" y="235" width="180" height="70" rx="8" fill="#fff" opacity="0.8"/>
+  <!-- Heartbeat line -->
+  <polyline points="180,340 240,340 270,280 300,380 330,220 360,340 420,340 450,280 480,380 510,220 540,340 620,340"
+    fill="none" stroke="#fff" stroke-width="3" opacity="0.4" stroke-linecap="round"/>
+  <!-- Cross center glow -->
+  <circle cx="400" cy="270" r="40" fill="#fff" opacity="0.15"/>
+  <text x="400" y="480" font-family="system-ui,sans-serif" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">MediCare Hospital</text>
+  <rect x="325" y="500" width="150" height="3" rx="1.5" fill="#fff" opacity="0.4"/>
+  <text x="400" y="530" font-family="system-ui,sans-serif" font-size="14" fill="#fff" opacity="0.7" text-anchor="middle">Hospital Management</text>
+</svg>

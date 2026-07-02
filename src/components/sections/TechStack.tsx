@@ -13,12 +13,12 @@ import {
 import { techStack } from "@/lib/data";
 
 const categoryMeta = [
-  { key: "frontend", label: "Frontend", icon: Code2, color: "#2563EB" },
-  { key: "backend", label: "Backend", icon: Server, color: "#06B6D4" },
-  { key: "databases", label: "Databases", icon: Database, color: "#F59E0B" },
-  { key: "mobile", label: "Mobile", icon: Smartphone, color: "#22C55E" },
-  { key: "cloud", label: "Cloud & DevOps", icon: Cloud, color: "#8B5CF6" },
-  { key: "ai", label: "AI & ML", icon: Cpu, color: "#EC4899" },
+  { key: "frontend", label: "Frontend", icon: Code2, color: "#2563EB", desc: "Building beautiful, responsive user interfaces with modern frameworks" },
+  { key: "backend", label: "Backend", icon: Server, color: "#06B6D4", desc: "Scalable server-side architecture and API development" },
+  { key: "databases", label: "Databases", icon: Database, color: "#F59E0B", desc: "Reliable data storage and management solutions" },
+  { key: "mobile", label: "Mobile", icon: Smartphone, color: "#22C55E", desc: "Cross-platform mobile apps for iOS and Android" },
+  { key: "cloud", label: "Cloud & DevOps", icon: Cloud, color: "#8B5CF6", desc: "Infrastructure, deployment, and CI/CD pipelines" },
+  { key: "ai", label: "AI & ML", icon: Cpu, color: "#EC4899", desc: "Intelligent features, LLM integration, and data science" },
 ];
 
 const techColors: Record<string, string> = {
@@ -109,6 +109,7 @@ export default function TechStack() {
                     {cat.label}
                   </h3>
                 </div>
+                <p className="mb-4 text-xs text-gray-500 leading-relaxed">{cat.desc}</p>
 
                 {/* Tech Items */}
                 <div className="flex flex-wrap gap-2">

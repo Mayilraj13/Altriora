@@ -5,9 +5,9 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "Jaynox — Digital Solutions Agency | Websites, Apps & AI",
+  title: "Altriora — Digital Solutions Agency | Websites, Apps & AI",
   description:
-    "Jaynox builds powerful websites, mobile apps, and AI solutions that accelerate business growth. Trusted by 180+ clients across 24 countries.",
+    "Altriora builds powerful websites, mobile apps, and AI solutions that accelerate business growth. Trusted by 180+ clients across 24 countries.",
   keywords: [
     "web development",
     "mobile app development",
@@ -19,17 +19,17 @@ export const metadata: Metadata = {
     "business software",
   ],
   openGraph: {
-    title: "Jaynox — Digital Solutions Agency",
+    title: "Altriora — Digital Solutions Agency",
     description:
       "Building digital products that grow your business. Websites, mobile apps, and AI solutions.",
-    url: "https://jaynox.com",
-    siteName: "Jaynox",
+    url: "https://altriora.com",
+    siteName: "Altriora",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jaynox — Digital Solutions Agency",
+    title: "Altriora — Digital Solutions Agency",
     description:
       "Building digital products that grow your business. Websites, mobile apps, and AI solutions.",
   },
@@ -47,23 +47,23 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="canonical" href="https://jaynox.com" />
+        <link rel="canonical" href="https://altriora.com" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              name: "Jaynox",
-              url: "https://jaynox.com",
-              logo: "https://jaynox.com/logo.png",
+              name: "Altriora",
+              url: "https://altriora.com",
+              logo: "https://altriora.com/logo.png",
               description:
                 "Digital Solutions Agency specializing in websites, mobile apps, and AI solutions.",
               contactPoint: {
                 "@type": "ContactPoint",
                 telephone: "+1-555-123-4567",
                 contactType: "sales",
-                email: "hello@jaynox.com",
+                email: "hello@altriora.com",
               },
               address: {
                 "@type": "PostalAddress",

@@ -31,7 +31,7 @@ export default function Portfolio() {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="portfolio" ref={ref} className="relative py-16 md:py-24 bg-gray-50/50 dark:bg-transparent">
+    <section id="portfolio" ref={ref} className="relative py-16 md:py-24 bg-gray-50/50">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
@@ -43,10 +43,10 @@ export default function Portfolio() {
           <span className="mb-4 inline-block rounded-full bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary">
             Our Work
           </span>
-          <h2 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
             Featured Projects
           </h2>
-          <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
+          <p className="mt-4 text-lg text-gray-600">
             Real projects we have delivered for clients across industries
           </p>
         </motion.div>
